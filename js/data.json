@@ -1,0 +1,67 @@
+[
+  {
+    "id": "comment-1",
+    "parentId": null,
+    "content": "This project is built using pure Vanilla JS and CSS variables! The folder structure is clean and the UI looks super premium. Loving the glassmorphism design.",
+    "createdAt": "2026-07-04T10:15:30.000Z",
+    "score": 42,
+    "user": {
+      "username": "sarah_code",
+      "avatar": "sarah_code"
+    },
+    "pinned": true,
+    "reported": false
+  },
+  {
+    "id": "comment-2",
+    "parentId": "comment-1",
+    "content": "Totally agree! It is a great demonstration of how you can build interactive state management without heavy frameworks like React. How are you handling the relative time updates?",
+    "createdAt": "2026-07-04T11:20:00.000Z",
+    "score": 18,
+    "user": {
+      "username": "john_dev",
+      "avatar": "john_dev"
+    },
+    "pinned": false,
+    "reported": false
+  },
+  {
+    "id": "comment-3",
+    "parentId": "comment-2",
+    "content": "We can use a helper function that takes the ISO timestamp and calculates the diff from current time. Then format it as 'X minutes/hours ago'. Simple and offline-friendly!",
+    "createdAt": "2026-07-04T11:45:10.000Z",
+    "score": 9,
+    "user": {
+      "username": "sarah_code",
+      "avatar": "sarah_code"
+    },
+    "pinned": false,
+    "reported": false
+  },
+  {
+    "id": "comment-4",
+    "parentId": null,
+    "content": "Does this support keyboard shortcuts? Like submitting with Ctrl+Enter? That is a must-have for keyboard-heavy users like developers.",
+    "createdAt": "2026-07-04T12:00:00.000Z",
+    "score": 15,
+    "user": {
+      "username": "developer_pro",
+      "avatar": "developer_pro"
+    },
+    "pinned": false,
+    "reported": false
+  },
+  {
+    "id": "comment-5",
+    "parentId": "comment-4",
+    "content": "Yes! Press Ctrl + Enter on any comment or reply textarea to immediately submit it. Give it a try!",
+    "createdAt": "2026-07-04T12:05:00.000Z",
+    "score": 8,
+    "user": {
+      "username": "admin_user",
+      "avatar": "admin_user"
+    },
+    "pinned": false,
+    "reported": false
+  }
+]

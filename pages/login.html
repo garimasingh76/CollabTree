@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to CollabTree - Interactive Discussion Platform.">
+  <title>Login - CollabTree</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Core stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    /* Specific page styling to complement the core styles */
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+      background: radial-gradient(circle at 10% 20%, var(--bg-accent) 0%, var(--bg-app) 90%);
+      overflow-x: hidden;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 480px;
+      animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .login-card {
+      background: var(--bg-card);
+      border: 1px border-solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: relative;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .login-logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .login-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .guest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .guest-btn {
+      background: var(--bg-input);
+      border: 1px border-solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .guest-btn:hover {
+      border-color: var(--primary-color);
+      background: var(--bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .guest-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-bottom: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guest-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .guest-role {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .divider:not(:empty)::before {
+      margin-right: .75em;
+    }
+
+    .divider:not(:empty)::after {
+      margin-left: .75em;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.15);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.875rem;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+      box-shadow: var(--shadow-md);
+    }
+
+    .login-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+      display: none;
+      animation: shake 0.3s ease;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .back-link:hover {
+      color: var(--primary-color);
+    }
+
+    .theme-toggle-floating {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle-floating:hover {
+      background: var(--bg-hover);
+      border-color: var(--primary-color);
+    }
+
+    @keyframes scaleUp {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <div class="login-container">
+    <div class="login-card">
+      <button class="theme-toggle-floating" id="themeToggleBtn" aria-label="Toggle Theme">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+
+      <div class="login-header">
+        <span class="login-logo">CollabTree</span>
+        <div class="login-subtitle">Interactive Comment Management System</div>
+      </div>
+
+
+      <div class="error-msg" id="errorBox"></div>
+
+      <div class="guest-section">
+        <label class="form-label" style="text-align: center; margin-bottom: 1rem;">Sign in as guest user</label>
+        <div class="guest-grid" id="guestGrid">
+          <!-- Dynamically filled with guest accounts -->
+        </div>
+      </div>
+
+      <div class="divider">Or create custom profile</div>
+
+      <form id="customLoginForm" onsubmit="handleCustomLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="usernameInput">Username</label>
+          <input type="text" id="usernameInput" class="input-field" placeholder="e.g., dev_ninja" required maxlength="15" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="displayNameInput">Display Name (Optional)</label>
+          <input type="text" id="displayNameInput" class="input-field" placeholder="e.g., Alex Carter" maxlength="25">
+        </div>
+        <button type="submit" class="login-btn">Create & Login</button>
+      </form>
+
+      <a href="../index.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Back to Discussions
+      </a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    // Initialize Theme
+    const currentTheme = Storage.getTheme();
+    document.body.className = `theme-${currentTheme}`;
+    updateThemeIcon(currentTheme);
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    themeToggleBtn.addEventListener('click', () => {
+      const activeTheme = document.body.classList.contains('theme-dark') ? 'light' : 'dark';
+      document.body.className = `theme-${activeTheme}`;
+      Storage.saveTheme(activeTheme);
+      updateThemeIcon(activeTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      themeToggleBtn.innerHTML = theme === 'dark' 
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" /></svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>`;
+    }
+
+    // Load Mock Guest Users
+    const guestGrid = document.getElementById('guestGrid');
+    Auth.MOCK_USERS.forEach(user => {
+      const avatarSrc = Utils.generateAvatar(user.username);
+      const btn = document.createElement('button');
+      btn.className = 'guest-btn';
+      btn.setAttribute('type', 'button');
+      btn.innerHTML = `
+        <img class="guest-avatar" src="${avatarSrc}" alt="${user.username} avatar">
+        <span class="guest-name">${user.displayName}</span>
+        <span class="guest-role">${user.role}</span>
+      `;
+      btn.onclick = () => loginAs(user.username);
+      guestGrid.appendChild(btn);
+    });
+
+    const errorBox = document.getElementById('errorBox');
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+      // Reset animation
+      errorBox.style.animation = 'none';
+      errorBox.offsetHeight; // trigger reflow
+      errorBox.style.animation = null;
+    }
+
+    function loginAs(username) {
+      try {
+        Auth.login(username);
+        window.location.href = '../index.html';
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    function handleCustomLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('usernameInput').value;
+      const displayName = document.getElementById('displayNameInput').value;
+      
+      try {
+        Auth.login(username, displayName);
+        window.location.href = '../index.html';
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+  </script>
+</body>
+</html>

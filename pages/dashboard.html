@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View CollabTree discussion analytics and statistics.">
+  <title>Dashboard - CollabTree</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="theme-dark">
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon">C</div>
+        <span class="logo-text">CollabTree</span>
+      </a>
+
+
+      <div class="nav-actions">
+        <!-- Back to Discussions Link -->
+        <a href="../index.html" class="btn btn-secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to Feed
+        </a>
+
+        <!-- Theme Toggle Button -->
+        <button class="btn btn-secondary theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+          <!-- Dynamically inserted svg -->
+        </button>
+
+        <!-- User Authentication Section -->
+        <div id="authSection">
+          <!-- Filled via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Application Main Content Container -->
+  <main class="app-container">
+    
+    <!-- Dashboard Header Title -->
+    <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 700;">Discussion Analytics</h1>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Real-time metrics and activity report of the discussions feed.</p>
+      </div>
+      <button class="btn btn-primary" id="refreshStatsBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5" />
+        </svg>
+        Sync Report
+      </button>
+    </div>
+
+    <!-- Summary Metrics Card Grid -->
+    <div class="metrics-grid">
+      <!-- Total Comments -->
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Total Comments</span>
+          <span class="metric-icon">💬</span>
+        </div>
+        <div class="metric-value" id="statTotalComments">0</div>
+        <div class="metric-footer" id="statTotalRootCount">0 threads & 0 replies</div>
+      </div>
+
+      <!-- Active Contributors -->
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Total Users</span>
+          <span class="metric-icon">👥</span>
+        </div>
+        <div class="metric-value" id="statTotalUsers">0</div>
+        <div class="metric-footer">Registered unique authors</div>
+      </div>
+
+      <!-- Average Length -->
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Avg Comment Length</span>
+          <span class="metric-icon">📝</span>
+        </div>
+        <div class="metric-value" id="statAvgLength">0</div>
+        <div class="metric-footer">Characters per comment</div>
+      </div>
+
+      <!-- Most Active User -->
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Most Active User</span>
+          <span class="metric-icon">🔥</span>
+        </div>
+        <div class="metric-value" id="statActiveUser" style="font-size: 1.5rem; word-break: break-word;">@user</div>
+        <div class="metric-footer" id="statActiveUserCount">0 posts written</div>
+      </div>
+    </div>
+
+    <!-- Charts & Leaderboards Layout -->
+    <div class="dashboard-layout">
+      <!-- Left side: Activity Charts -->
+      <div class="chart-section-card">
+        <h2 class="section-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          Activity (Last 7 Days)
+        </h2>
+        <div class="chart-container" id="activityChartWrapper">
+          <!-- Dynamically generated SVG Line Chart will go here -->
+        </div>
+      </div>
+
+      <!-- Right side: Most Liked Comment Card -->
+      <div class="highlight-section-card">
+        <h2 class="section-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          Most Liked Comment
+        </h2>
+        <div id="likedCommentContent" class="liked-comment-card">
+          <!-- Filled via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard Ranking Table -->
+    <div class="leaderboard-section-card">
+      <h2 class="section-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        Contributor Leaderboard
+      </h2>
+      <div class="table-responsive">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th style="width: 80px;">Rank</th>
+              <th>Contributor</th>
+              <th>Total Comments</th>
+              <th>Cumulative Score</th>
+              <th>Average Score</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <!-- Dynamically populated from JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
